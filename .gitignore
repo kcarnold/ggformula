@@ -7,8 +7,9 @@ inst/doc
 rsconnect/
 ggformula.Rproj
 revdep
-_snaps
 Rbuildignore
 
 /.quarto/
 **/.quarto/
+
+**/*.quarto_ipynb

@@ -4,7 +4,7 @@
 \name{ggformula}
 \alias{ggformula-package}
 \alias{ggformula}
-\title{ggformula: Formula Interface to the Grammar of Graphics}
+\title{Formula interface to ggplot2}
 \description{
 \if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
 
@@ -66,12 +66,9 @@ Useful links:
 
 Authors:
 \itemize{
+  \item Randall Pruim \email{rpruim@calvin.edu}
   \item Daniel Kaplan \email{kaplan@macalester.edu}
 }
 
 }
-\keyword{Formula}
-\keyword{ggplot2}
-\keyword{interface}
 \keyword{internal}
-\keyword{to}

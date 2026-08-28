@@ -711,7 +711,7 @@ gf_hex <-
 #'   hides them, so the range calculated for the y-axis will be the same with outliers shown
 #'   and outliers hidden.
 #'
-#' @seealso [ggplot2::geom_boxplot()], [fivenum()], [df_stats()]
+#' @seealso [ggplot2::geom_boxplot()], [stats::fivenum()], [df_stats()]
 #' @export
 #' @examples
 #' gf_boxplot(age ~ substance, data = mosaicData::HELPrct)
@@ -943,6 +943,18 @@ gf_violin <-
     geom = "violin",
     stat = "ydensity",
     position = "dodge",
+    # `ggplot2::geom_violin()` itself (not the low-level `GeomViolin`
+    # ggproto) is what turns `quantile.colour`/`quantile.color`/
+    # `quantile.linetype`/`quantile.linewidth` into the `quantile_gp`
+    # grid graphical-parameters list that `GeomViolin$draw_group()`
+    # actually reads. Using it directly as `layer_fun` (rather than the
+    # default `ggplot2::layer()`, which would bypass that computation
+    # entirely) means we don't have to duplicate that logic ourselves --
+    # which previously caused a `quantile_gp` value to be computed twice
+    # and forwarded twice, producing a "Duplicated aesthetics after name
+    # standardisation" warning for `gf_violin_interactive()` (since the
+    # interactive path already goes through `geom_violin()` internally).
+    layer_fun = quo(ggplot2::geom_violin),
     extras = alist(
       alpha = ,
       color = ,
@@ -2740,7 +2752,6 @@ gf_fun <- function(
 #' @param start Starting value(s) for the search for MLE.  (See [MASS::fitdistr].)
 #' @param environment An environment in which to look for variables not found in `data`.
 #' @param ... Additional arguments
-####  to [MASS::fitdistr()].
 #' @param geom A character string naming the geom used to make the layer.
 #' @param stat A character string naming the stat used to make the layer.
 #' @param position Either a character string naming the position function used
@@ -2767,7 +2778,7 @@ gf_fun <- function(
 #' )
 #' gf_dhistogram(~g, data = Dat) |>
 #'   gf_fitdistr(dist = "dgamma", linewidth = 1.4)
-#
+#'
 #' fitted_density <- mosaicCore::fit_distr_fun(~g, data = Dat, dist = "dgamma")
 #' gf_dhistogram(~g, data = Dat) |>
 #'   gf_fun(fitted_density(x) ~ x, inherit = FALSE)
@@ -2822,16 +2833,7 @@ gf_fitdistr <-
 
 gf_sina <-
   layer_factory(
-    pre = {
-      if (!requireNamespace("ggforce", quietly = TRUE)) {
-        stop("The ggforce package is required.  Please install and try again.")
-      }
-      if (!"package:ggforce" %in% search()) {
-        stop(
-          "To use gf_sina(), the ggforce package must be loaded.\n    Try, for example, `library(ggforce)`."
-        )
-      }
-    },
+    required_packages = "ggforce",
     geom = "point",
     stat = "sina",
     position = "identity",
@@ -2896,6 +2898,7 @@ gf_sina <-
 gf_sf <-
   layer_factory(
     layer_fun = quo(ggplot2::geom_sf),
+    installed_packages = "sf",
     geom = "sf",
     stat = "sf",
     position = "identity",
@@ -2908,12 +2911,7 @@ gf_sf <-
       linetype = ,
       linewidth = ,
       geometry =
-    ),
-    pre = {
-      if (!requireNamespace("sf", quietly = TRUE)) {
-        stop("The sf package is required.  Please install and try again.")
-      }
-    }
+    )
   )
 #' Create an "empty" plot
 #'

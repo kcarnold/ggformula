@@ -16,7 +16,10 @@ gf_violin(
   linetype,
   linewidth,
   weight,
-  draw_quantiles = NULL,
+  quantile.colour = NULL,
+  quantile.color = NULL,
+  quantile.linetype = 0L,
+  quantile.linewidth = NULL,
   trim = TRUE,
   scale = "area",
   bw,
@@ -27,7 +30,6 @@ gf_violin(
   title,
   subtitle,
   caption,
-  geom = "violin",
   stat = "ydensity",
   position = "dodge",
   show.legend = NA,
@@ -80,8 +82,10 @@ for mapping linetype.}
 \item{weight}{Useful for summarized data, \code{weight} provides a count
 of the number of values with the given combination of \code{x} and \code{y} values.}
 
-\item{draw_quantiles}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Previous
-specification of drawing quantiles.}
+\item{quantile.colour, quantile.color, quantile.linewidth, quantile.linetype}{Default aesthetics for the quantile lines. Set to \code{NULL} to inherit from
+the data's aesthetics. By default, quantile lines are hidden and can be
+turned on by changing \code{quantile.linetype}. Quantile values can be set
+using the \code{quantiles} argument when using \code{stat = "ydensity"} (default).}
 
 \item{trim}{If \code{TRUE} (default), trim the tails of the violins
 to the range of the data. If \code{FALSE}, don't trim the tails.}
@@ -109,10 +113,7 @@ For example, \code{adjust = 1/2} means use half of the default bandwidth.}
 \item{title, subtitle, caption}{Title, sub-title, and caption for the plot.
 See also \code{\link[=gf_labs]{gf_labs()}}.}
 
-\item{geom, stat}{Use to override the default connection between
-\code{geom_violin()} and \code{stat_ydensity()}. For more information about
-overriding these connections, see how the \link[ggplot2:layer_stats]{stat} and
-\link[ggplot2:layer_geoms]{geom} arguments work.}
+\item{stat}{A character string naming the stat used to make the layer.}
 
 \item{position}{A position adjustment to use on the data for this layer. This
 can be used in various ways, including to prevent overplotting and
